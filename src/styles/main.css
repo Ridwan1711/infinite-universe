@@ -1,0 +1,130 @@
+/* Display + text face. Loaded with display=swap and a full system fallback,
+   so the experience is fully functional even if the font fails to load. */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import './reset.css';
+@import './ui.css';
+
+/* ===================================================================
+   Design tokens
+   =================================================================== */
+:root {
+  --void: #02030a;
+  --ink: #0a0f22;
+  --text: #eaf0ff;
+  --text-dim: rgba(234, 240, 255, 0.62);
+  --text-faint: rgba(234, 240, 255, 0.34);
+  --accent: #7aa2ff;
+  --accent-warm: #ffb45a;
+
+  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+
+  --hud-pad: clamp(1.25rem, 3vw, 3rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===================================================================
+   Base layout
+   =================================================================== */
+html,
+body {
+  background: var(--void);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* The scroll-track div is the only thing that gives the page height.
+   Its height (set in JS) defines the total length of the journey. */
+.scroll-track {
+  width: 1px;
+  pointer-events: none;
+}
+
+/* The single WebGL surface is fixed and full-bleed; it never scrolls. */
+.webgl {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
+  display: block;
+  outline: none;
+}
+
+/* The DOM overlay sits above the canvas but lets clicks fall through by
+   default; individual controls re-enable pointer events. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  color: var(--text);
+}
+
+/* ===================================================================
+   Accessible / no-WebGL fallback
+   =================================================================== */
+.fallback {
+  position: relative;
+  z-index: 20;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 8vw, 6rem) var(--hud-pad);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #0a1330 0%, var(--void) 60%);
+}
+
+.fallback h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.fallback p {
+  color: var(--text-dim);
+  max-width: 40ch;
+}
+
+.fallback__note {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.fallback__chapters {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.4rem;
+  color: var(--text-faint);
+  font-size: 0.9rem;
+  counter-reset: chapter;
+}
+
+.fallback__chapters li {
+  padding-left: 2.4rem;
+  position: relative;
+}
+
+.fallback__chapters li::before {
+  counter-increment: chapter;
+  content: counter(chapter, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* When JS runs and WebGL is available, main.js hides the fallback. When it
+   is NOT available we add .no-webgl and keep the fallback prominent. */
+.js .fallback {
+  /* Shown until the experience confirms boot; UI.reveal() hides it. */
+}

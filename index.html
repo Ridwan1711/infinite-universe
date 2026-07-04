@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#02030a" />
+
+    <title>The Infinite Universe — A Cinematic Journey</title>
+    <meta
+      name="description"
+      content="An immersive, scroll-driven WebGL journey from the birth of the universe to beyond the observable horizon."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The Infinite Universe" />
+    <meta
+      property="og:description"
+      content="Scroll through the cosmos — a cinematic real-time experience."
+    />
+
+    <!-- Progressive enhancement flag: replaced by main.js the moment JS runs. -->
+    <script>
+      document.documentElement.classList.remove('no-js');
+      document.documentElement.classList.add('js');
+    </script>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%237aa2ff' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23ffffff'/%3E%3C/svg%3E" />
+  </head>
+
+  <body>
+    <!-- ================================================================
+         Accessible narrative fallback.
+         Search engines and users without WebGL still receive the full story.
+         main.js hides this once the experience boots successfully.
+    ================================================================= -->
+    <main id="fallback" class="fallback">
+      <h1>The Infinite Universe</h1>
+      <p>
+        A cinematic journey from the first light of creation to the edge of the
+        observable cosmos. This experience is rendered in real time with WebGL.
+      </p>
+      <p class="fallback__note">
+        If you are reading this, your browser could not start the interactive
+        experience. It requires a WebGL-capable browser with JavaScript enabled.
+      </p>
+      <ol class="fallback__chapters" aria-label="Chapters of the journey">
+        <li>Genesis — the birth of the universe</li>
+        <li>First Light — the earliest stars ignite</li>
+        <li>The Nebula — clouds of creation</li>
+        <li>The Solar System — a star and its children</li>
+        <li>Earth &amp; Moon — the pale blue dot</li>
+        <li>The Asteroid Belt — debris of formation</li>
+        <li>The Gas Giant — a world of storms</li>
+        <li>The Galaxy — a hundred billion suns</li>
+        <li>The Black Hole — where light surrenders</li>
+        <li>The Wormhole — a fold in space and time</li>
+        <li>The Signal — an unknown civilization</li>
+        <li>Beyond — the observable horizon</li>
+      </ol>
+    </main>
+
+    <!-- The single WebGL surface. Everything is drawn here. -->
+    <canvas id="webgl" class="webgl" aria-hidden="true"></canvas>
+
+    <!-- UI overlay layer (chapter titles, HUD, controls). Populated by /src/ui. -->
+    <div id="overlay" class="overlay" aria-live="polite"></div>
+
+    <!-- The scroll track. Height defines the length of the journey; it is the
+         only thing the user physically scrolls. The 3D camera reads its
+         normalized progress. -->
+    <div id="scroll-track" class="scroll-track" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

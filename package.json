@@ -1,0 +1,30 @@
+{
+  "name": "the-infinite-universe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Infinite Universe — a cinematic, scroll-driven WebGL journey through the cosmos.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "keywords": [
+    "webgl",
+    "three.js",
+    "creative-coding",
+    "cinematic",
+    "shaders",
+    "space"
+  ],
+  "author": "Lead Creative Technologist",
+  "license": "MIT",
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.14",
+    "three": "^0.161.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}
